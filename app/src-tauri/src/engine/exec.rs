@@ -445,9 +445,10 @@ impl Executor {
 
             ("core.scroll", InputEvent::Turn(d)) => {
                 let amount = param_f64(p, "amount", 3.0).round() as i32;
-                let horizontal = param_str(p, "axis") == "horizontal";
+                let (horizontal, reversed) = scroll_axis(param_str(p, "axis"));
                 // a positive length scrolls down/right; turning up or clockwise should scroll up/left
-                let by = -(d as i32) * amount;
+                // (the "-reversed" directions scroll the other way, like natural scrolling)
+                let by = -(d as i32) * amount * if reversed { -1 } else { 1 };
                 #[cfg(target_os = "linux")]
                 {
                     uinput::scroll(-by, horizontal)?;
@@ -1061,9 +1062,25 @@ fn linux_system_monitor() -> Result<String, String> {
     first_installed(&candidates, &path).map(str::to_string).ok_or_else(|| format!("no system monitor is installed (looked for {})", candidates.join(", ")))
 }
 
+/// The Scroll action's `axis`: (horizontal, reversed). "vertical-reversed" and
+/// "horizontal-reversed" scroll the other way round; anything else is up / down as before.
+fn scroll_axis(axis: &str) -> (bool, bool) {
+    let (axis, reversed) = axis.strip_suffix("-reversed").map_or((axis, false), |a| (a, true));
+    (axis == "horizontal", reversed)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scroll_axis_reads_direction_and_reversal() {
+        assert_eq!(scroll_axis("vertical"), (false, false));
+        assert_eq!(scroll_axis("horizontal"), (true, false));
+        assert_eq!(scroll_axis("vertical-reversed"), (false, true));
+        assert_eq!(scroll_axis("horizontal-reversed"), (true, true));
+        assert_eq!(scroll_axis(""), (false, false));
+    }
 
     #[test]
     fn linux_picks_the_desktop_s_own_system_monitor() {

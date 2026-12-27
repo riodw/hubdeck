@@ -3021,7 +3021,9 @@
 "label": "方向",
 "options": {
 "horizontal": "左 / 右",
-"vertical": "上 / 下"
+"vertical": "上 / 下",
+"horizontal-reversed": "左 / 右（逆方向）",
+"vertical-reversed": "上 / 下（逆方向）"
 }
 }
 }

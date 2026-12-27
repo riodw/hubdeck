@@ -4768,7 +4768,7 @@ const ACTIONS_PL: Record<string, ActionText> = {
     name: "Przewijanie",
     description: "Przewija okno pod wskaźnikiem myszy.",
     params: {
-      axis: { label: "Kierunek", options: { vertical: "Góra / dół", horizontal: "Lewo / prawo" } },
+      axis: { label: "Kierunek", options: { vertical: "Góra / dół", horizontal: "Lewo / prawo", "vertical-reversed": "Góra / dół, odwrotnie", "horizontal-reversed": "Lewo / prawo, odwrotnie" } },
       amount: { label: "Wiersze na ząbek" },
     },
   },

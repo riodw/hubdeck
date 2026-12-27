@@ -1086,7 +1086,14 @@ pub fn catalog() -> Vec<ActionDef> {
             description: "Scrolls the window under the mouse pointer.",
             inputs: vec![Turn],
             params: vec![
-                p("axis", "Direction", ParamKind::Select { options: options(&[("vertical", "Up / down"), ("horizontal", "Left / right")]) }, json!("vertical")),
+                p(
+                    "axis",
+                    "Direction",
+                    ParamKind::Select {
+                        options: options(&[("vertical", "Up / down"), ("horizontal", "Left / right"), ("vertical-reversed", "Up / down, reversed"), ("horizontal-reversed", "Left / right, reversed")]),
+                    },
+                    json!("vertical"),
+                ),
                 p("amount", "Lines per detent", ParamKind::Number { min: 1.0, max: 10.0, step: 1.0 }, json!(3)),
             ],
             icon: "arrow-up-down",
